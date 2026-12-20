@@ -147,3 +147,11 @@ src/
 - **API Key Errors**: Verify that all required API keys are correctly set in the `.env` file
 
 
+
+### X search tools
+
+TwitterAPI.io has shut down. To switch both Latest and Top searches,
+set `X_SEARCH_PROVIDER=blipbird` and `BLIPBIRD_API_KEY` on the backend
+and restart. Each tool invocation requests one page. Live results can
+incur charges, including when the agent calls a tool more than once.
+Remove the selector and restore `TWITTER_API_KEY` to undo the switch.

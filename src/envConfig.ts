@@ -21,7 +21,9 @@ const env = cleanEnv(process.env, {
   PRIVY_APP_SECRET: str(),
   PRIVY_APP_ID: str(),
   PRIVY_VERIFICATION_KEY: str(),
-  TWITTER_API_KEY: str(),
+  X_SEARCH_PROVIDER: str({ choices: ["twitterapi.io", "blipbird"], default: "twitterapi.io" }),
+  TWITTER_API_KEY: process.env.X_SEARCH_PROVIDER === "blipbird" ? str({ default: "" }) : str(),
+  BLIPBIRD_API_KEY: process.env.X_SEARCH_PROVIDER === "blipbird" ? str() : str({ default: "" }),
 });
 
 export default env;
